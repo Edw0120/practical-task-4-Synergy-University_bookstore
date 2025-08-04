@@ -1,0 +1,14 @@
+# Виртуальное окружение
+venv/
+
+# Файлы кэша Python
+__pycache__/
+*.pyc
+
+# Файл базы данных SQLite
+db.sqlite3
+
+# Файлы IDE (для VS Code)
+.vscode/
+
+.env

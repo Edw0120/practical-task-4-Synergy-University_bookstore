@@ -1,0 +1,33 @@
+<!-- catalog/templates/catalog/book_detail.html -->
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+    <h2>{{ book.title }}</h2>
+    <p><strong>Автор:</strong> {{ book.author }}</p>
+    <p><strong>Категория:</strong> {{ book.category.name }}</p>
+    <p><strong>Год написания:</strong> {{ book.publication_year }}</p>
+    <p><strong>Описание:</strong></p>
+    <p>{{ book.description|linebreaks }}</p>
+
+    <hr>
+    <h3>Действия</h3>
+
+    <p><strong>Цена покупки:</strong> {{ book.price_buy }} руб.</p>
+    <a href="{% url 'buy-book' book.id %}"><button>Купить</button></a>
+
+    <hr>
+
+    {% if book.is_available %}
+        <p><strong>Аренда:</strong></p>
+        <ul>
+            <li>2 недели: {{ book.price_rent_2w }} руб. <a href="{% url 'rent-book' book.id '2w' %}"><button>Арендовать</button></a></li>
+            <li>1 месяц: {{ book.price_rent_1m }} руб. <a href="{% url 'rent-book' book.id '1m' %}"><button>Арендовать</button></a></li>
+            <li>3 месяца: {{ book.price_rent_3m }} руб. <a href="{% url 'rent-book' book.id '3m' %}"><button>Арендовать</button></a></li>
+        </ul>
+    {% else %}
+        <p style="color: red;"><strong>Книга недоступна для аренды (уже арендована).</strong></p>
+    {% endif %}
+
+{% endblock %}

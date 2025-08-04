@@ -1,0 +1,28 @@
+<!-- templates/profile.html -->
+{% extends "base.html" %}
+{% block title %}Мой профиль{% endblock %}
+
+{% block content %}
+    <h2>Мой профиль</h2>
+
+    <h3>Мои арендованные книги</h3>
+    {% for rental in rentals %}
+        <p>
+            "{{ rental.book.title }}" - вернуть до {{ rental.due_date|date:"d.m.Y" }}
+            {% if rental.is_overdue %}
+                <strong style="color:red;">(ПРОСРОЧЕНО)</strong>
+            {% endif %}
+        </p>
+    {% empty %}
+        <p>У вас нет арендованных книг.</p>
+    {% endfor %}
+
+    <hr>
+
+    <h3>Мои купленные книги</h3>
+    {% for purchase in purchases %}
+         <p>"{{ purchase.book.title }}" (куплена {{ purchase.purchase_date|date:"d.m.Y" }})</p>
+    {% empty %}
+        <p>У вас нет купленных книг.</p>
+    {% endfor %}
+{% endblock %}

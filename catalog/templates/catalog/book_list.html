@@ -1,0 +1,61 @@
+<!-- catalog/templates/catalog/book_list.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Каталог книг</h1>
+
+<!-- Форма для сортировки и фильтрации -->
+<div class="card card-body bg-light mb-4">
+    <form method="GET" class="row g-3 align-items-center">
+        <div class="col-md">
+            <label for="category" class="form-label">Категория</label>
+            <select name="category" class="form-select" onchange="this.form.submit()">
+                <option value="">Все</option>
+                {% for cat in categories %}
+                    <option value="{{ cat.id }}" {% if request.GET.category == cat.id|stringformat:"s" %}selected{% endif %}>{{ cat.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md">
+            <label for="author" class="form-label">Автор</label>
+            <select name="author" class="form-select" onchange="this.form.submit()">
+                <option value="">Все</option>
+                {% for author in authors %}
+                    <option value="{{ author.id }}" {% if request.GET.author == author.id|stringformat:"s" %}selected{% endif %}>{{ author }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md">
+            <label for="sort_by_year" class="form-label">Год написания</label>
+            <select name="sort_by_year" class="form-select" onchange="this.form.submit()">
+                <option value="">Без сортировки</option>
+                <option value="asc" {% if request.GET.sort_by_year == 'asc' %}selected{% endif %}>По возрастанию</option>
+                <option value="desc" {% if request.GET.sort_by_year == 'desc' %}selected{% endif %}>По убыванию</option>
+            </select>
+        </div>
+        <div class="col-md-auto align-self-end">
+            <a href="/" class="btn btn-secondary">Сбросить</a>
+        </div>
+    </form>
+</div>
+
+<!-- Список книг в виде карточек -->
+<div class="row">
+    {% for book in books %}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title"><a href="{% url 'book-detail' book.id %}">{{ book.title }}</a></h5>
+                <h6 class="card-subtitle mb-2 text-muted">{{ book.author }} ({{ book.publication_year }})</h6>
+                <p class="card-text">{{ book.description|truncatewords:20 }}</p>
+                <div class="mt-auto">
+                   <a href="{% url 'book-detail' book.id %}" class="btn btn-primary">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+        <p class="text-center">Книг по вашему запросу не найдено.</p>
+    {% endfor %}
+</div>
+{% endblock %}
